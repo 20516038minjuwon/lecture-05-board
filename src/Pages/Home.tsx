@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
     /*
         1. typescript 이므로 받아오는 데이터에 대한 타입입력
     */
@@ -37,9 +38,43 @@ function Home() {
     },[])
     /*
         4. 화면 출력 코드 작성
-    */
-    return <>
 
+        삼항연산자가 아닌 이 코드를 활용
+        if(loading){
+            return<div>Loading ...</div>;
+        }
+        return<></>;
+        //loading이 true라면, if안에 있는 return이 실행되어 컴포넌트 종료
+       //loading이 false라면, if를 지나쳐서 아래에 있는 return이 실행되며 컴포넌트 종료
+    */
+    if (loading){
+        return <div>Loading...</div>;
+    }
+    return <>
+        <div>
+            <h1>게시판</h1>
+            <ul>
+                {/*
+                    array값, 변수 또는 state에는 .map(함수)메소드를 이용할 수 있음
+                    list.map((item,index,array)=>{})형태가 기본
+                    필요없는 매개변수는 지워줘도 되지만,자리는 꼭 지켜줘야 함
+                    만약 item이 필요가 없다면 _ 로 써줄 수 있음
+                    return 되는 최상한 컴포넌트는 key속성을 써야하며,
+                    그 map으로 생성되는 것들의 고유값이 들어가야함.
+                */}
+                {list.map((item,index)=>{
+                    return <li key={index}>
+                        {/*
+                            우리가 원하는 주소 : /detail/ ...
+                            연결 연산자로 표현 : "/detail/" + item.id (string+number=string)
+                            백틱을 이용한 템플릿 리터럴 : '/detail/${item.id}'
+                        */}
+                        <Link to={`/detail/${item.id}`}>{item.title}</Link>
+                        <hr/>
+                    </li>;
+                })}
+            </ul>
+        </div>
     </>;
 }
 
