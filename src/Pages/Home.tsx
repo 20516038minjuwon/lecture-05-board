@@ -4,7 +4,7 @@ import styled from "styled-components";
     /*
         1. typescript 이므로 받아오는 데이터에 대한 타입입력
     */
-type Post ={
+export type Post ={
     userId:number;
     id:number;
     title:string;
