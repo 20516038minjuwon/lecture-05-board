@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import styled from "styled-components";
     /*
         1. typescript 이므로 받아오는 데이터에 대한 타입입력
     */
@@ -10,6 +11,38 @@ type Post ={
     body:string;
 }
 type ApiResponse = Post[];
+/**************스타일링*************/
+
+const Container=styled.div`
+    padding: 30px;
+    box-sizing: border-box;
+`;
+const Title=styled.h1`
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    background-color: #b8b8b8;
+    border-radius: 20px;
+    text-shadow: 4px 3px 0 #7A7A7A;
+`;
+const List=styled.ul`
+    list-style: none ;
+    padding: 0;
+`;
+const ListItem=styled.li`
+    padding: 15px;
+    border-bottom: 1px solid darkgray;
+    
+    a{
+        text-decoration: none;
+        color: #333;
+        font-size: 18px;
+        font-weight: 500;
+        font-style: oblique;
+    }
+`;
 
 function Home() {
     /*
@@ -48,12 +81,12 @@ function Home() {
        //loading이 false라면, if를 지나쳐서 아래에 있는 return이 실행되며 컴포넌트 종료
     */
     if (loading){
-        return <div>Loading...</div>;
+        return <Container>Loading...</Container>;
     }
     return <>
-        <div>
-            <h1>게시판</h1>
-            <ul>
+        <Container>
+            <Title>게시판</Title>
+            <List>
                 {/*
                     array값, 변수 또는 state에는 .map(함수)메소드를 이용할 수 있음
                     list.map((item,index,array)=>{})형태가 기본
@@ -63,18 +96,17 @@ function Home() {
                     그 map으로 생성되는 것들의 고유값이 들어가야함.
                 */}
                 {list.map((item,index)=>{
-                    return <li key={index}>
+                    return <ListItem key={index}>
                         {/*
                             우리가 원하는 주소 : /detail/ ...
                             연결 연산자로 표현 : "/detail/" + item.id (string+number=string)
                             백틱을 이용한 템플릿 리터럴 : '/detail/${item.id}'
                         */}
                         <Link to={`/detail/${item.id}`}>{item.title}</Link>
-                        <hr/>
-                    </li>;
+                    </ListItem>;
                 })}
-            </ul>
-        </div>
+            </List>
+        </Container>
     </>;
 }
 
